@@ -6,9 +6,25 @@ services:
 
     environment:
       - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     
     entrypoint: sleep infinity
     working_dir: /workspace
     volumes:
       - ./workspace:/workspace
       - ./.claude:/home/claude/.claude
+
+  claude-database:
+    hostname: database
+    image: postgres:18-alpine
+
+    expose:
+      - 5432
+
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+
+    volumes:
+      - ./pgdata:/var/lib/postgresql
