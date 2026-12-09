@@ -20,6 +20,8 @@ SHELL ["/bin/ash", "-eo", "pipefail", "-c"]
 # ngrok is a static binary: no runtime dependencies
 COPY --from=ngrok /bin/ngrok /usr/local/bin/ngrok
 
+COPY ./entrypoint.sh /
+
 RUN --mount=type=cache,target=/var/cache/apk,sharing=locked \
     wget -qO /etc/apk/keys/claude-code.rsa.pub "${CLAUDE_DOWNLOADS_URL}/keys/claude-code.rsa.pub" \
     && echo "${CLAUDE_DOWNLOADS_URL}/claude-code/apk/stable" >> /etc/apk/repositories \
@@ -54,7 +56,8 @@ WORKDIR /home/${USER_NAME}
 ENV PATH="/home/${USER_NAME}/.local/bin:${PATH}"
 
 RUN wget -qO- "${UV_INSTALL_URL}" | sh \
-    && uv tool install graphifyy \
-    && graphify install
+    && uv tool install graphifyy
 
 VOLUME ["/home/${USER_NAME}/.claude"]
+
+ENTRYPOINT [ "/entrypoint.sh" ]

@@ -1,6 +1,10 @@
-.claude/*
+.claude/**
+!.claude/**/
+!.claude/skills/ponytail/SKILL.md
+
 workspace/*
 !workspace/CLAUDE.md
 !workspace/AGENTS.md
+
 .env
 pgdata
